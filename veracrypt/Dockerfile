@@ -37,7 +37,7 @@ RUN \
         sudo \
         libfuse2 \
         dmsetup \
-        libwxgtk3.0-gtk3-0v5 \
+        libwxgtk3.2-1 \
         procps \
         libayatana-appindicator3-1 \
         nano \
