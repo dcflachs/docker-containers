@@ -1,17 +1,8 @@
 FROM golang:1.12-alpine3.11
 MAINTAINER dcflachs
 
-# Add helpers from jlesage/docker-baseimage
-ADD https://raw.githubusercontent.com/jlesage/docker-baseimage/master/helpers/add-pkg /usr/local/bin/
-ADD https://raw.githubusercontent.com/jlesage/docker-baseimage/master/helpers/del-pkg /usr/local/bin/
-ADD https://raw.githubusercontent.com/jlesage/docker-baseimage/master/helpers/sed-patch /usr/local/bin/
-
-RUN chmod +x /usr/local/bin/add-pkg
-RUN chmod +x /usr/local/bin/del-pkg
-RUN chmod +x /usr/local/bin/sed-patch
-
 RUN \
-	add-pkg --virtual build-dependencies \
+	apk add --no-cache --virtual build-dependencies \
 		ca-certificates curl unzip && \
 	curl -LJO https://github.com/dcflachs/docker-proxy-acl/archive/master.zip && \
 	unzip docker-proxy-acl-master.zip && \
@@ -22,7 +13,7 @@ RUN \
 	cp -r docker-proxy-acl-master/vendor/ /go/src/app/ && \
 	rm docker-proxy-acl-master.zip && \
 	rm -R docker-proxy-acl-master && \
-	del-pkg build-dependencies
+	apk del build-dependencies
 
 WORKDIR /go/src/app
 
